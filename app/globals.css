@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Typography - Default */
+    --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: var(--font-jetbrains), "Fira Code", Consolas, Monaco, monospace;
+  }
+
+  /* Font family switcher based on data-font attribute */
+  html[data-font="Inter"],
+  :root[data-font="Inter"] {
+    --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  }
+
+  html[data-font="JetBrains Mono"],
+  :root[data-font="JetBrains Mono"] {
+    --font-sans: var(--font-jetbrains), "Fira Code", Consolas, Monaco, monospace !important;
+  }
+
+  html[data-font="Roboto"],
+  :root[data-font="Roboto"] {
+    --font-sans: var(--font-roboto), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  }
+
+  html[data-font="Poppins"],
+  :root[data-font="Poppins"] {
+    --font-sans: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  }
+
+  html[data-font="Lato"],
+  :root[data-font="Lato"] {
+    --font-sans: var(--font-lato), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  }
+
+  html[data-font="Open Sans"],
+  :root[data-font="Open Sans"] {
+    --font-sans: var(--font-opensans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  }
+
+  html[data-font="Montserrat"],
+  :root[data-font="Montserrat"] {
+    --font-sans: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  }
+
+  html[data-font="Source Sans 3"],
+  :root[data-font="Source Sans 3"] {
+    --font-sans: var(--font-sourcesans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  }
+
+  html[data-font="Merriweather"],
+  :root[data-font="Merriweather"] {
+    --font-sans: var(--font-merriweather), Georgia, serif !important;
+  }
+
+  html[data-font="Playfair Display"],
+  :root[data-font="Playfair Display"] {
+    --font-sans: var(--font-playfair), Georgia, serif !important;
+  }
+
+  :root {
+
+    /* Colors */
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl;
+  }
+
+  h2 {
+    @apply text-3xl;
+  }
+
+  h3 {
+    @apply text-2xl;
+  }
+
+  h4 {
+    @apply text-xl;
+  }
+
+  h5 {
+    @apply text-lg;
+  }
+
+  h6 {
+    @apply text-base;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  code {
+    @apply font-mono text-sm;
+  }
+}
+
+/* Custom Tiptap Editor Styles */
+.page-editor {
+  /* Task List Styling - Beautiful Checkboxes */
+  ul[data-type="taskList"] {
+    @apply list-none pl-0;
+  }
+
+  ul[data-type="taskList"] li {
+    @apply flex items-center gap-3 mb-2;
+  }
+
+  ul[data-type="taskList"] li > label {
+    @apply flex items-center justify-center cursor-pointer;
+  }
+
+  ul[data-type="taskList"] li > label > input[type="checkbox"] {
+    @apply appearance-none h-5 w-5 border-2 border-gray-300 dark:border-gray-600 rounded cursor-pointer transition-all duration-200;
+    @apply hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+
+  ul[data-type="taskList"] li > label > input[type="checkbox"]:checked {
+    @apply bg-primary border-primary;
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  ul[data-type="taskList"] li > div {
+    @apply flex-1;
+  }
+
+  ul[data-type="taskList"] li[data-checked="true"] > div {
+    @apply line-through opacity-60;
+  }
+
+  /* Code Block Styling */
+  pre {
+    @apply bg-muted rounded-lg p-4 overflow-x-auto;
+  }
+
+  pre code {
+    @apply text-sm font-mono text-foreground;
+  }
+
+  /* Table Styling */
+  table {
+    @apply border-collapse w-full;
+  }
+
+  table td,
+  table th {
+    @apply border border-border px-3 py-2 text-left;
+  }
+
+  table th {
+    @apply bg-muted font-semibold;
+  }
+
+  /* Placeholder styling */
+  .ProseMirror p.is-editor-empty:first-child::before {
+    @apply text-muted-foreground;
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+}
